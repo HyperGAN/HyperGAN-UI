@@ -3,45 +3,39 @@
   "version": "1.1.0",
   "main": "main.js",
   "dependencies": {
-    "@testing-library/jest-dom": "^4.2.4",
-    "@testing-library/react": "^9.5.0",
-    "@testing-library/user-event": "^7.2.1",
-    "concurrently": "^9.2.0",
-    "electron": "^45.5.0",
-    "electron-builder": "^26.18.0",
     "electron-is-dev": "^1.2.0",
     "react": "^16.13.1",
-    "react-dom": "^16.13.1",
-    "react-router-dom": "^5.2.0",
-    "react-scripts": "5.0.1",
-    "wait-on": "^9.0.0"
+    "react-dom": "^16.13.1"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "start": "vite",
+    "build": "vite build",
+    "test": "vitest run && node --test tests/window-security.test.cjs",
+    "pack": "npm run build && electron-builder --dir"
   },
-  "eslintConfig": {
-    "extends": "react-app"
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0",
+    "jsdom": "31.0.1",
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
   },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
+  "build": {
+    "directories": {
+      "buildResources": "resources"
+    },
+    "files": [
+      "main.js",
+      "window-security.js",
+      "build/**/*"
     ]
   },
-  "homepage": ".",
   "overrides": {
-    "sockjs": {
-      "uuid": "11.1.1"
+    "app-builder-lib": {
+      "minimatch@^10": "11.0.10"
     },
-    "serialize-javascript": "7.1.4"
+    "@electron/universal": {
+      "minimatch@^9": "11.0.10"
+    }
   }
 }
