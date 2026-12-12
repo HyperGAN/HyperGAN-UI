@@ -3,7 +3,6 @@
   "version": "1.1.0",
   "main": "main.js",
   "dependencies": {
-    "electron-is-dev": "^1.2.0",
     "react": "^16.14.0",
     "react-dom": "^16.14.0"
   },
@@ -11,31 +10,13 @@
     "start": "vite",
     "build": "vite build",
     "test": "vitest run && node --test tests/window-security.test.cjs",
-    "pack": "npm run build && electron-builder --dir"
+    "pack": "npm run build && node scripts/pack.mjs"
   },
   "devDependencies": {
-    "electron": "45.5.0",
-    "electron-builder": "26.18.0",
+    "electron": "45.7.0",
     "jsdom": "31.0.1",
     "vite": "8.4.0",
-    "vitest": "5.1.2"
-  },
-  "build": {
-    "directories": {
-      "buildResources": "resources"
-    },
-    "files": [
-      "main.js",
-      "window-security.js",
-      "build/**/*"
-    ]
-  },
-  "overrides": {
-    "app-builder-lib": {
-      "minimatch@^10": "11.0.10"
-    },
-    "@electron/universal": {
-      "minimatch@^9": "11.0.10"
-    }
+    "vitest": "5.1.2",
+    "@electron/packager": "20.3.1"
   }
 }

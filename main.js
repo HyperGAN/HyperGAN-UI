@@ -1,6 +1,6 @@
 const electron = require('electron');
 const {app, BrowserWindow, Menu} = require('electron');
-const isDev = require('electron-is-dev');
+const isDev = !app.isPackaged;
 const {webPreferences, restrictNavigation} = require('./window-security');
 
 let mainWindow;

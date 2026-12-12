@@ -2,18 +2,20 @@
 
 The renderer disables Node integration, uses context isolation and sandboxing,
 and blocks navigation and popup windows outside the application document.
-The security event tests run with `node --test tests/window-security.test.cjs`.
+Run `npm test` to check the renderer and navigation policy.
 
-The lock selects Electron 45.5.0. Vite serves the development renderer on
-localhost:3000 and builds relative asset URLs into `build/` for Electron's
-local file loader. Run `npm test` for the renderer and navigation tests,
-and `npm run pack` to build an unpacked application.
+Use Node 24.24.0 and `npm ci --ignore-scripts` for the development tools.
+Vite serves the renderer on localhost:3000 and builds relative asset URLs
+into `build/` for Electron's local file loader. Run `npm run pack` to build
+an unpacked application with Electron 45.7.0. The packager stages the Vite
+build, main process, window security module and minimal package metadata in
+a temporary directory. Only those inputs go into the application archive.
 
-The December 2026 Linux x64 check opened both the production build and its
-packaged ASAR in a sandboxed Electron BrowserWindow. Both rendered the listener
-and Ping button. The package lock scan covered 364 unique public npm package
-and version pairs and returned zero OSV matches. The minimatch overrides apply
-to the affected major requirements in app-builder-lib and @electron/universal.
+On December 12, 2026, the Linux x64 check loaded both the production build
+and the packaged ASAR in a sandboxed Electron BrowserWindow. Both rendered
+the listener and Ping button. The checks confirmed that the renderer had
+no Node integration, used context isolation and retained web security.
+The clean install returned zero findings from `npm audit`.
 
 Before distribution, exercise the signed GUI and installer on each supported
 platform. Installed copies need the rebuilt package and a restart.
