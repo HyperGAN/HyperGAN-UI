@@ -1,23 +1,25 @@
-import React from 'react';
-import ReactDOM from 'react-dom';
+import React, { act } from 'react';
+import { createRoot } from 'react-dom/client';
 import { expect, test, vi } from 'vitest';
 
 test('renders the HyperGAN listener and sends a ping', async () => {
   const send = vi.fn();
   vi.stubGlobal('WebSocket', class { send = send; });
-  const root = document.createElement('div');
-  document.body.append(root);
+  vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
+  const container = document.createElement('div');
+  document.body.append(container);
+  const root = createRoot(container);
   try {
     const { default: App } = await import('./App');
-    ReactDOM.render(<App />, root);
-    expect(root.textContent).toContain('Listening for HyperGAN');
-    const button = root.querySelector('button');
+    await act(async () => root.render(<App />));
+    expect(container.textContent).toContain('Listening for HyperGAN');
+    const button = container.querySelector('button');
     expect(button.textContent).toBe('Ping');
-    button.click();
+    await act(async () => button.click());
     expect(send).toHaveBeenCalledWith('ping');
   } finally {
-    ReactDOM.unmountComponentAtNode(root);
-    root.remove();
+    await act(async () => root.unmount());
+    container.remove();
     vi.unstubAllGlobals();
   }
 });

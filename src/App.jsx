@@ -7,10 +7,10 @@ const socket = new WebSocket("ws://localhost:9999")
 function App() {
   const [messages, setMessages] = React.useState([]);
   socket.onopen = () => {
-    setMessages([...messages, "connected"])
+    setMessages(messages => [...messages, "connected"])
   };
   socket.onmessage = (message) => {
-    setMessages([...messages, message.data])
+    setMessages(messages => [...messages, message.data])
   };
   return (
     <div className="App">
